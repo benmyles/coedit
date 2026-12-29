@@ -1,0 +1,22 @@
+# Local builds and test output
+/bin/
+/coedit
+*.test
+*.out
+*.prof
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# Local client setup and runtime data
+/.agents/
+/.claude/
+/.codex/
+/.factory/
+*.sqlite
+*.sqlite-*
+*.log
+*.log.json
+.env
+.env.*
