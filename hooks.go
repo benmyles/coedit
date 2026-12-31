@@ -12,7 +12,7 @@ import (
 func (a *App) doctor() error {
 	fmt.Println("checkout", a.root, "\nstate", a.state, "\nworker", first(a.who, "unknown, use --as NAME"), "\nlease", a.cfg.Lease, "seconds")
 	if len(a.cfg.Checks) == 0 {
-		fmt.Println("No checks configured. Set [checks.all] and its command in coedit.toml for shared verification.")
+		fmt.Println("No checks configured. Set [checks.all] and its command in coedit.toml so the lead can run checks.")
 	}
 	for n := range a.cfg.Checks {
 		fmt.Println("check", n)

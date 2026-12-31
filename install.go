@@ -90,11 +90,13 @@ func hookConfig(name string) ([]byte, error) {
 }
 
 const defaultConfig = `lease_seconds = 180
-# Checks are disabled by default. Before starting workers, set the command
-# to the project's trusted test command and uncomment [checks.all] and command.
-# Default Git scans skip ignored files. Explicit inputs include ignored matches.
-# Include source, assets and build dependencies. Keep outputs outside inputs.
-# After workers release their files, run coedit --as lead check all --final
+# Checks start disabled. Before starting work, set command to the project's
+# trusted test command and uncomment [checks.all] and command.
+# Default Git scans skip ignored files; explicit inputs include ignored matches.
+# Include source, assets and build dependencies, and keep outputs outside inputs.
+# Run checks as lead when nobody is editing (claiming a watched file restarts a check):
+#   coedit --as lead check all --wait
+#   coedit --as lead check all --final
 # [checks.all]
 # command = ["./scripts/check-all"]
 # inputs = ["src/**", "tests/**", "scripts/**", "assets/**"]

@@ -146,7 +146,7 @@ func (a *App) check(args []string) error {
 			}
 		}
 		if state != "passed" {
-			// Workers need the first actionable error without another tool round trip.
+			// Print the first actionable error without another tool round trip.
 			if state == "failed" {
 				log := a.logPath(id, attempt)
 				// A retry and a newer request can share a single raw log.
